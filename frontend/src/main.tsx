@@ -37,7 +37,8 @@ const queryClient = new QueryClient({
   }),
 })
 
-const router = createRouter({ routeTree })
+const basepath = new URL(document.baseURI).pathname.replace(/\/[^/]*$/, '') || '/'
+const router = createRouter({ routeTree, basepath })
 declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router
