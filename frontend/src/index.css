@@ -1,13 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 6px);
+  --radius-xl: calc(var(--radius) + 10px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -41,73 +42,197 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ─── Polaira design tokens — light ──────────────────────────────────────── */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.5982 0.10687 182.4689);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.5982 0.10687 182.4689);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Layout */
+  --cl-header-h: 48px;
+  --cl-sidebar-w: 360px;
+  --cl-rail-h: 38px;
+  --cl-status-h: 28px;
+  --cl-assistant-w: 360px;
+
+  /* Motion */
+  --cl-ease: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Radius */
+  --cl-radius: 6px;
+  --cl-radius-sm: 4px;
+  --cl-radius-md: 8px;
+  --cl-radius-lg: 12px;
+
+  /* Typography */
+  --cl-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', ui-monospace, monospace;
+
+  /* Shadows — light */
+  --cl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --cl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --cl-shadow-lg: 0 20px 50px -20px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.06);
+
+  /* Color tokens — light */
+  --cl-bg: #fbfbfa;
+  --cl-bg-elev: #ffffff;
+  --cl-bg-hover: #f0efed;
+  --cl-bg-sunken: #f4f4f2;
+  --cl-surface: #ffffff;
+  --cl-surface-2: #f7f7f5;
+  --cl-surface-3: #efeeec;
+  --cl-text: #1a1a1a;
+  --cl-text-2: #525252;
+  --cl-text-3: #8a8a8a;
+  --cl-text-4: #b3b1ab;
+  --cl-text-on-acc: #ffffff;
+  --cl-accent: #1f2937;
+  --cl-accent-hover: #0f172a;
+  --cl-accent-soft: #f1f2f4;
+  --cl-border: #e8e6e0;
+  --cl-border-strong: #d6d3cd;
+  --cl-border-focus: #1f2937;
+  --cl-divider-line: rgba(0, 0, 0, 0.14);
+
+  /* Semantic colors — light */
+  --cl-amber: #b45309;
+  --cl-amber-soft: #fef3c7;
+  --cl-amber-border: #fde68a;
+  --cl-indigo: #4f46e5;
+  --cl-indigo-soft: #eef2ff;
+  --cl-indigo-border: #c7d2fe;
+  --cl-rose: #be123c;
+  --cl-rose-soft: #ffe4e6;
+  --cl-rose-border: #fecdd3;
+  --cl-teal: #0f766e;
+  --cl-teal-soft: #ecfdf5;
+  --cl-teal-border: #99f6e4;
+
+  /* ── shadcn token remaps ─────────────────────────────────────────────── */
+  --radius: var(--cl-radius);
+
+  --background: var(--cl-bg);
+  --foreground: var(--cl-text);
+
+  --card: var(--cl-bg-elev);
+  --card-foreground: var(--cl-text);
+
+  --popover: var(--cl-bg-elev);
+  --popover-foreground: var(--cl-text);
+
+  --primary: var(--cl-accent);
+  --primary-foreground: var(--cl-text-on-acc);
+
+  --secondary: var(--cl-surface-2);
+  --secondary-foreground: var(--cl-text);
+
+  --muted: var(--cl-surface-2);
+  --muted-foreground: var(--cl-text-3);
+
+  --accent: var(--cl-accent-soft);
+  --accent-foreground: var(--cl-text);
+
+  --destructive: var(--cl-rose);
+
+  --border: var(--cl-border);
+  --input: var(--cl-border);
+  --ring: var(--cl-border-focus);
+
+  --chart-1: #b45309;
+  --chart-2: #0f766e;
+  --chart-3: #1f2937;
+  --chart-4: #4f46e5;
+  --chart-5: #be123c;
+
+  --sidebar: var(--cl-surface);
+  --sidebar-foreground: var(--cl-text);
+  --sidebar-primary: var(--cl-accent);
+  --sidebar-primary-foreground: var(--cl-text-on-acc);
+  --sidebar-accent: var(--cl-accent-soft);
+  --sidebar-accent-foreground: var(--cl-text);
+  --sidebar-border: var(--cl-border);
+  --sidebar-ring: var(--cl-border-focus);
 }
 
+/* ─── Polaira design tokens — dark ───────────────────────────────────────── */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.65 0.10687 182.4689);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.65 0.10687 182.4689);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Shadows — dark */
+  --cl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --cl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --cl-shadow-lg: 0 20px 50px -20px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  /* Color tokens — dark */
+  --cl-bg: #0d0d0f;
+  --cl-bg-elev: #131316;
+  --cl-bg-hover: #1a1a1e;
+  --cl-bg-sunken: #09090b;
+  --cl-surface: #16161a;
+  --cl-surface-2: #1a1a1f;
+  --cl-surface-3: #202026;
+  --cl-text: #f4f4f5;
+  --cl-text-2: #a1a1a8;
+  --cl-text-3: #71717a;
+  --cl-text-4: #52525b;
+  --cl-text-on-acc: #0d0d0f;
+  --cl-accent: #f4f4f5;
+  --cl-accent-hover: #ffffff;
+  --cl-accent-soft: #1a1a1f;
+  --cl-border: #26262d;
+  --cl-border-strong: #34343c;
+  --cl-border-focus: #e5e5e5;
+  --cl-divider-line: rgba(255, 255, 255, 0.16);
+
+  /* Semantic colors — dark */
+  --cl-amber: #fbbf24;
+  --cl-amber-soft: #3a2f0d;
+  --cl-amber-border: #6b5012;
+  --cl-indigo: #818cf8;
+  --cl-indigo-soft: #1e1b3e;
+  --cl-indigo-border: #312e6e;
+  --cl-rose: #fb7185;
+  --cl-rose-soft: #3e0f1f;
+  --cl-rose-border: #6b1531;
+  --cl-teal: #5eead4;
+  --cl-teal-soft: #042f2e;
+  --cl-teal-border: #115e59;
+
+  /* ── shadcn token remaps ─────────────────────────────────────────────── */
+  --background: var(--cl-bg);
+  --foreground: var(--cl-text);
+
+  --card: var(--cl-bg-elev);
+  --card-foreground: var(--cl-text);
+
+  --popover: var(--cl-bg-elev);
+  --popover-foreground: var(--cl-text);
+
+  --primary: var(--cl-accent);
+  --primary-foreground: var(--cl-text-on-acc);
+
+  --secondary: var(--cl-surface-2);
+  --secondary-foreground: var(--cl-text);
+
+  --muted: var(--cl-surface-2);
+  --muted-foreground: var(--cl-text-3);
+
+  --accent: var(--cl-accent-soft);
+  --accent-foreground: var(--cl-text);
+
+  --destructive: var(--cl-rose);
+
+  --border: var(--cl-border);
+  --input: var(--cl-border);
+  --ring: var(--cl-border-focus);
+
+  --chart-1: #fbbf24;
+  --chart-2: #5eead4;
+  --chart-3: #f4f4f5;
+  --chart-4: #818cf8;
+  --chart-5: #fb7185;
+
+  --sidebar: var(--cl-surface);
+  --sidebar-foreground: var(--cl-text);
+  --sidebar-primary: var(--cl-accent);
+  --sidebar-primary-foreground: var(--cl-text-on-acc);
+  --sidebar-accent: var(--cl-accent-soft);
+  --sidebar-accent-foreground: var(--cl-text);
+  --sidebar-border: var(--cl-border);
+  --sidebar-ring: var(--cl-border-focus);
 }
 
 @layer base {
@@ -116,9 +241,18 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
   }
   button,
   [role="button"] {
     cursor: pointer;
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--cl-mono);
   }
 }
